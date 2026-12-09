@@ -1,4 +1,4 @@
-Move Zeroes - 283 :
+Q1) Move Zeroes - 283 :
 
 class Solution {
     public void moveZeroes(int[] nums) {
@@ -16,7 +16,7 @@ class Solution {
     }
 }
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
-Contains Duplicate - 217 :
+Q2) Contains Duplicate - 217 :
 
 class Solution {
     public boolean containsDuplicate(int[] nums) {
@@ -30,7 +30,7 @@ class Solution {
     }
 }
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
-Rotate Array - 189
+Q3) Rotate Array - 189
 
 class Solution {
     public void rotate(int[] nums, int k) {
@@ -51,7 +51,7 @@ class Solution {
     }
 }
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
-Product of Array Except Self - 238 :
+Q4) Product of Array Except Self - 238 :
 
 class Solution {
     public int[] productExceptSelf(int[] nums) {
@@ -74,7 +74,7 @@ class Solution {
     }
 }
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
-Sort Colors - 75 :
+Q5) Sort Colors - 75 :
 
 class Solution {
     public void sortColors(int[] nums) {
