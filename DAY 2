@@ -1,4 +1,4 @@
-Q1) Majority Element - 169
+Q1) Majority Element - 169 :
 
 class Solution {
     public int majorityElement(int[] nums) {
@@ -18,4 +18,18 @@ class Solution {
     }
 }
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-Q2) 
+Q2) Missing Number - 268 :
+
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+        int maxSum=(n*(n+1))/2;
+        int sum=0;
+        for(int i=0;i<n;i++) {
+            sum=sum+nums[i];
+        }
+        return maxSum-sum;
+    }
+}
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q3) 
