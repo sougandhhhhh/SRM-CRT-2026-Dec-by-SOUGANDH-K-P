@@ -40,9 +40,9 @@ class Solution {
     }   
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-Q4) Linked List Cycle - 141 :
+Q4) Linked List Cycle I - 141 :
 
-public class Solution {
+class Solution {
     public boolean hasCycle(ListNode head) {
         ListNode slow=head;
         ListNode fast=head;       
@@ -57,3 +57,43 @@ public class Solution {
     }
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q5) Middle of the Linked List - 876 :
+
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast!=null && fast.next!=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }return slow;
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q6) Linked List Cycle II - 142 :
+
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        if (head == null || head.next == null) {
+            return null;
+        }      
+        ListNode slow = head;
+        ListNode fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                break;
+            }
+        }
+        if (fast == null || fast.next == null) {
+            return null;
+        }
+        slow = head;
+        while (slow != fast) {
+            slow = slow.next;
+            fast = fast.next;
+        }       
+        return slow;
+    }
+}
