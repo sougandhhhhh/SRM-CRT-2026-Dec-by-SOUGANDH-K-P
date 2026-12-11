@@ -72,28 +72,42 @@ class Solution {
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 Q6) Linked List Cycle II - 142 :
 
-public class Solution {
+class Solution {
     public ListNode detectCycle(ListNode head) {
-        if (head == null || head.next == null) {
-            return null;
-        }      
         ListNode slow = head;
         ListNode fast = head;
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
             if (slow == fast) {
-                break;
+                slow = head;
+                while (slow != fast) {
+                    slow = slow.next;
+                    fast = fast.next;
+                }
+                return slow;
             }
         }
-        if (fast == null || fast.next == null) {
-            return null;
-        }
-        slow = head;
-        while (slow != fast) {
-            slow = slow.next;
-            fast = fast.next;
-        }       
-        return slow;
+        return null;
     }
 }
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q7) Delete the Middle Node of a Linked List - 2095 :
+
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        if (head == null || head.next == null) {
+        return null;
+        }
+        ListNode slow = head, fast = head, prev = null;
+        while (fast != null && fast.next != null) {
+            prev = slow;
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        prev.next = slow.next;
+        return head;
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q8) 
