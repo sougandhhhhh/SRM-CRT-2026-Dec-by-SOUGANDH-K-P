@@ -1,0 +1,38 @@
+Q1) Consecutive One's Not Allowed - GfG :
+
+class Solution {
+    int countStrings(int n) {
+        // if(n == 0) return 1;
+        if(n == 1) return 2;
+        if(n == 2) return 3;
+        return countStrings(n - 1) + countStrings(n - 2);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q2) N-th Tribonacci Number - 1137 :
+
+class Solution {
+    public int tribonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1 || n == 2) return 1;
+    return tribonacci(n - 1) + tribonacci(n - 2) + tribonacci(n - 3);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q3) N Tiling Problem - Gfg :
+
+public class Main
+{
+    static int tiling(int n) {
+        if(n < 4) return 1;
+        if(n == 4) return 2;
+
+        return tiling(n - 1) + tiling(n - 4);
+    }
+    public static void main(String[] args) {
+        int n = 5;
+        System.out.println(tiling(n));
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q4) 
