@@ -19,7 +19,7 @@ class Solution {
     }
 }
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
-Q3) N Tiling Problem - Gfg :
+Q3) N Tiling Problem - GfG :
 
 public class Main
 {
@@ -35,4 +35,33 @@ public class Main
     }
 }
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
-Q4) 
+Q4) Friends Pairing Problem - GfG :
+
+class Solution {
+    public int countFriendsPairings(int n) {
+    if(n == 1) return 1;
+    if(n == 2) return 2;
+    return countFriendsPairings (n-1) + countFriendsPairings (n - 2) * (n - 1);
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q5) Min Cost Climbing Stairs - 746 :
+
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        return Math.min(minCost(cost, n - 1), minCost(cost, n - 2));
+    }
+    private int minCost(int[] cost, int n) {
+        if (n < 0) return 0;
+        if (n == 0 || n == 1) return cost[n];
+        return cost[n] + Math.min(minCost(cost, n - 1), minCost(cost, n - 2));
+    }
+}
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q6) House Robber - 198 :
+
+
+
+
+
