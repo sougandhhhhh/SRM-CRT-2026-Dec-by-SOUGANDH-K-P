@@ -1,0 +1,86 @@
+Q1) Binary Tree  PreOrder Traversal - 144 :
+
+class Solution {
+    public static void traversal(TreeNode root, List<Integer> ans){
+        if(root == null){
+            return;
+        }
+        ans.add(root.val);
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+    }
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> ans = new ArrayList<>();
+        traversal(root, ans);
+        return ans;
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q2) Binary Tree InOrder Traversal - 94 :
+
+class Solution {
+    public static void traversal(TreeNode root, List<Integer> ans){
+    if(root==null){
+        return;
+    }
+    traversal(root.left, ans);
+    ans.add(root.val);
+    traversal(root.right, ans);
+}
+    public List<Integer> inorderTraversal(TreeNode root) {
+        List<Integer> ans=new ArrayList<>();
+        traversal(root,ans);
+        return ans;    
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q3) Binary Tree PostOrder Traversal - 145 :
+
+class Solution {
+    public static void traversal(TreeNode root,List <Integer> ans){
+        if (root==null){
+            return;
+        }
+        traversal(root.left, ans);
+        traversal(root.right, ans);
+        ans.add(root.val);
+    }
+    public List<Integer> postorderTraversal(TreeNode root) {
+    List<Integer> ans= new ArrayList<>();
+    traversal(root,ans);
+    return ans;  
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q4) Maximum Depth of Binary Tree - 104 :
+
+class Solution {
+    public int maxDepth(TreeNode root) {
+        if(root == null){
+            return 0;
+        }
+    int leftdepth = maxDepth(root.left);
+    int rightdepth = maxDepth(root.right);
+    return Math.max (leftdepth,rightdepth) + 1;
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q5) Same Tree - 100 :
+
+class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+    if(p==null && q==null){
+        return true;
+    } 
+    else if (p==null || q==null){
+        return false;
+    }
+    else if(p.val != q.val){
+        return false;
+    }
+    return isSameTree(p.left,q.left) && isSameTree(p.right,q.right);   
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q6) 
+
