@@ -136,5 +136,36 @@ class Solution {
     }
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-Q9) 
+Q9) Path Sum - 112 :
 
+class Solution {
+    public boolean hasPathSum(TreeNode root, int targetSum) {
+    if (root == null) 
+    return false;
+       if(root.left==null && root.right==null)
+       return targetSum==root.val;
+       return hasPathSum(root.left,targetSum - root.val) || hasPathSum(root.right,targetSum - root.val);
+    }
+}
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q10) DFS of Grapgh - GfG :
+
+class Solution {
+    public static void traversal(int node, ArrayList<ArrayList<Integer>> adj, boolean[] visited, ArrayList<Integer> ans) {
+        visited[node] = true;
+        ans.add(node);
+        for (int it : adj.get(node)) {
+            if (!visited[it]) {
+                traversal(it, adj, visited, ans);
+            }
+        }
+    }
+    public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+        int n = adj.size();
+        boolean[] visited = new boolean[n];
+        ArrayList<Integer> ans = new ArrayList<>();
+        traversal(0, adj, visited, ans);
+        return ans;
+    }
+}
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
