@@ -163,32 +163,22 @@ class Solution {
 Q5) Flood Fill - 733 :
 
 class Solution {
-    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
-        int baseColor = image[sr][sc];
-        if (baseColor == color) return image;
+    public void dfs(int[][] image, int sr, int sc, int color, int curr) {
+        // base condition
+        if(sr < 0 || sr >= image.length || sc < 0 || sc >= image[0].length) return;
+        // logic
+        if(curr != image[sr][sc]) return;
+        // check in all 4 directions
         image[sr][sc] = color;
-        Queue<int[]> q = new ArrayDeque<>();
-        q.offer(new int[]{sr, sc});
-        while (!q.isEmpty()) {
-            int[] curr = q.poll();
-            int r = curr[0], c = curr[1];
-            if (r - 1 >= 0 && image[r - 1][c] == baseColor) {
-                image[r - 1][c] = color;
-                q.offer(new int[]{r - 1, c});
-            }
-            if (r + 1 < image.length && image[r + 1][c] == baseColor) {
-                image[r + 1][c] = color;
-                q.offer(new int[]{r + 1, c});
-            }
-            if (c - 1 >= 0 && image[r][c - 1] == baseColor) {
-                image[r][c - 1] = color;
-                q.offer(new int[]{r, c - 1});
-            }
-            if (c + 1 < image[0].length && image[r][c + 1] == baseColor) {
-                image[r][c + 1] = color;
-                q.offer(new int[]{r, c + 1});
-            }
-        }
+        dfs(image, sr - 1, sc, color, curr);
+        dfs(image, sr + 1, sc, color, curr);
+        dfs(image, sr, sc + 1, color, curr);
+        dfs(image, sr, sc - 1, color, curr);
+    }
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        if(image[sr][sc] == color) return image;
+        dfs(image, sr, sc, color, image[sr][sc]);
         return image;
     }
 }
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
