@@ -164,11 +164,8 @@ Q5) Flood Fill - 733 :
 
 class Solution {
     public void dfs(int[][] image, int sr, int sc, int color, int curr) {
-        // base condition
         if(sr < 0 || sr >= image.length || sc < 0 || sc >= image[0].length) return;
-        // logic
         if(curr != image[sr][sc]) return;
-        // check in all 4 directions
         image[sr][sc] = color;
         dfs(image, sr - 1, sc, color, curr);
         dfs(image, sr + 1, sc, color, curr);
